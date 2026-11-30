@@ -83,6 +83,13 @@ const AGENTS = {
     dirs: ['.qwen'],
     homeEnv: 'QWEN_HOME',
   },
+  goose: {
+    label: 'Goose',
+    // block/goose is a native binary (`goose`, `goose.exe`); it needs no runtime in front of it
+    match: p => nameIs(p, /^goose(?:\.exe)?$/i),
+    dirs: ['.config/goose', '.local/share/goose'],
+    homeEnv: 'GOOSE_PATH_ROOT',
+  },
   aider: {
     label: 'Aider',
     // Python console scripts show the interpreter first on some platforms.

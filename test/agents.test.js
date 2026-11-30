@@ -66,6 +66,11 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /opt/homebrew/bin/qwen'),
     proc(1, 0, 'qwen', 'qwen'),
   ],
+  goose: [
+    proc(1, 0, 'goose', '/home/dev/.local/bin/goose session'),
+    proc(1, 0, 'goose', 'goose run -t "fix the build"'),
+    proc(1, 0, 'goose.exe', '"C:\\Users\\dev\\.local\\bin\\goose.exe"'),
+  ],
   aider: [
     proc(1, 0, 'aider', '/home/dev/.local/bin/aider --model example'),
     proc(1, 0, 'python3.12', '/home/dev/.local/share/uv/tools/aider-chat/bin/python3.12 /home/dev/.local/bin/aider'),
@@ -95,6 +100,8 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'Cursor', '/Applications/Cursor.app/Contents/MacOS/Cursor'),
     proc(1, 0, 'Cursor Helper', '/Applications/Cursor.app/Contents/Frameworks/Cursor Helper.app/Contents/MacOS/Cursor Helper --type=renderer'),
     proc(1, 0, 'ampd', 'ampd'),
+    proc(1, 0, 'goosefs', 'goosefs serve'),
+    proc(1, 0, 'vim', 'vim goose.md'),
     proc(1, 0, 'python3', 'python3 -m droid_tools'),
     proc(1, 0, 'python3', 'python3 /home/dev/app.py /home/dev/.local/bin/aider'),
     proc(1, 0, 'python3', 'python3 /home/dev/aider-tools.py'),
