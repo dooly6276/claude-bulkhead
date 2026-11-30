@@ -66,6 +66,11 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /opt/homebrew/bin/qwen'),
     proc(1, 0, 'qwen', 'qwen'),
   ],
+  crush: [
+    proc(1, 0, 'crush', '/opt/homebrew/bin/crush'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@charmland/crush/run-crush.js'),
+    proc(1, 0, 'crush.exe', '"C:\\Users\\dev\\scoop\\apps\\crush\\current\\crush.exe"'),
+  ],
   aider: [
     proc(1, 0, 'aider', '/home/dev/.local/bin/aider --model example'),
     proc(1, 0, 'python3.12', '/home/dev/.local/share/uv/tools/aider-chat/bin/python3.12 /home/dev/.local/bin/aider'),
@@ -95,6 +100,9 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'Cursor', '/Applications/Cursor.app/Contents/MacOS/Cursor'),
     proc(1, 0, 'Cursor Helper', '/Applications/Cursor.app/Contents/Frameworks/Cursor Helper.app/Contents/MacOS/Cursor Helper --type=renderer'),
     proc(1, 0, 'ampd', 'ampd'),
+    proc(1, 0, 'crushed', 'crushed serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/crush-utils.js'),
+    proc(1, 0, 'vim', 'vim crush.md'),
     proc(1, 0, 'python3', 'python3 -m droid_tools'),
     proc(1, 0, 'python3', 'python3 /home/dev/app.py /home/dev/.local/bin/aider'),
     proc(1, 0, 'python3', 'python3 /home/dev/aider-tools.py'),
