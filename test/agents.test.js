@@ -110,6 +110,11 @@ const SHAPES = {
     proc(1, 0, 'python3', 'python3 -u -m kimi_cli'),
     proc(1, 0, 'python.exe', 'python.exe -X utf8 -m kimi_cli'),
   ],
+  openhands: [
+    proc(1, 0, 'openhands', 'openhands'),
+    proc(1, 0, 'python3', 'python3 /home/dev/.local/bin/openhands'),
+    proc(1, 0, 'python3', 'python3 -m openhands_cli'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -155,6 +160,8 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'python3', 'python3 -m pytest tests/test_kimi_cli.py'),
     proc(1, 0, 'python3', 'python3 -m kimi_cli_tools'),
     proc(1, 0, 'python3', 'python3 /home/dev/app.py /home/dev/.local/bin/kimi'),
+    proc(1, 0, 'vim', 'vim openhands.md'),
+    proc(1, 0, 'python3', 'python3 -m openhands_tools'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -164,6 +171,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('pi'), 'Pi')
   assert.strictEqual(agentLabel('qwen'), 'Qwen Code')
   assert.strictEqual(agentLabel('kimi'), 'Kimi Code')
+  assert.strictEqual(agentLabel('openhands'), 'OpenHands')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -178,6 +186,7 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.aider.conf.yml']), {}), ['aider'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.aider']), {}), ['aider'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.local/bin/aider']), {}), ['aider'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.openhands']), {}), ['openhands'])
   assert.deepStrictEqual(installedAgents(home, has(['/xdg/amp']), { XDG_CONFIG_HOME: '/xdg' }), ['amp'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/copilot-home']), { COPILOT_HOME: '/work/copilot-home' }), ['copilot'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/codex-b']), { CODEX_HOME: '/work/codex-b' }), ['codex'])

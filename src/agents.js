@@ -11,6 +11,7 @@ const RUNTIME = /^(?:node|bun)(?:\.exe)?$/i
 const PYTHON = /^python(?:\d+(?:\.\d+)?)?(?:\.exe)?$/i
 const AIDER = /^aider(?:\.exe)?$/i
 const KIMI = /^kimi(?:-cli|-code)?(?:\.exe)?$/i
+const OPENHANDS = /^openhands(?:\.exe)?$/i
 const COMMAND_WORD = /^\s*(?:"([^"]+)"|'([^']+)'|(\S+))/
 const nameIs = (p, re) => re.test(p.name || '') || re.test(basename(p.cmd))
 
@@ -124,6 +125,12 @@ const AGENTS = {
     match: p => nameIs(p, KIMI) || (RUNTIME.test(p.name) && (/@moonshot-ai[\\/]kimi-code[\\/]/.test(p.cmd) || script('kimi').test(p.cmd))) || pythonScript(p, KIMI, 'kimi_cli'),
     dirs: ['.kimi-code', '.kimi'],
     homeEnv: ['KIMI_CODE_HOME', 'KIMI_SHARE_DIR'],
+  },
+  openhands: {
+    label: 'OpenHands',
+    // OpenHands CLI (`openhands`) is a Python/uv console script or `python -m openhands_cli`
+    match: p => nameIs(p, OPENHANDS) || pythonScript(p, OPENHANDS, 'openhands_cli'),
+    dirs: ['.openhands'],
   },
 }
 
