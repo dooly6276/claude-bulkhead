@@ -129,13 +129,13 @@ const AGENTS = {
   },
   openhands: {
     label: 'OpenHands',
-    // OpenHands CLI (`openhands`) is a Python/uv console script or `python -m openhands_cli`
+    // OpenHands CLI (`openhands`) is a Python/uv console script; the package has no __main__, the -m form is kept for a future one
     match: p => nameIs(p, OPENHANDS) || pythonScript(p, OPENHANDS, 'openhands_cli'),
     dirs: ['.openhands'],
   },
   vibe: {
     label: 'Mistral Vibe',
-    // Python console script (`vibe`, `vibe.exe`) or `python -m vibe`
+    // Python console script (`vibe`, `vibe.exe`); the package has no __main__, the -m form is kept for a future one
     match: p => nameIs(p, VIBE) || pythonScript(p, VIBE, 'vibe'),
     dirs: ['.vibe'],
     homeEnv: 'VIBE_HOME',
