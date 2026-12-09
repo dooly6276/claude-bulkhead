@@ -11,6 +11,7 @@ const RUNTIME = /^(?:node|bun)(?:\.exe)?$/i
 const PYTHON = /^python(?:\d+(?:\.\d+)?)?(?:\.exe)?$/i
 const AIDER = /^aider(?:\.exe)?$/i
 const KIMI = /^kimi(?:-cli|-code)?(?:\.exe)?$/i
+const VIBE = /^vibe(?:\.exe)?$/i
 const COMMAND_WORD = /^\s*(?:"([^"]+)"|'([^']+)'|(\S+))/
 const nameIs = (p, re) => re.test(p.name || '') || re.test(basename(p.cmd))
 
@@ -124,6 +125,13 @@ const AGENTS = {
     match: p => nameIs(p, KIMI) || (RUNTIME.test(p.name) && (/@moonshot-ai[\\/]kimi-code[\\/]/.test(p.cmd) || script('kimi').test(p.cmd))) || pythonScript(p, KIMI, 'kimi_cli'),
     dirs: ['.kimi-code', '.kimi'],
     homeEnv: ['KIMI_CODE_HOME', 'KIMI_SHARE_DIR'],
+  },
+  vibe: {
+    label: 'Mistral Vibe',
+    // Python console script (`vibe`, `vibe.exe`) or `python -m vibe`
+    match: p => nameIs(p, VIBE) || pythonScript(p, VIBE, 'vibe'),
+    dirs: ['.vibe'],
+    homeEnv: 'VIBE_HOME',
   },
 }
 
