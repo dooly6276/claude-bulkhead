@@ -1,18 +1,18 @@
-# Leaves one thank-you comment on a new pull request whose author has not starred the repository.
-# pull_request_target runs this file from main with the base repository's token; it never checks out
-# or runs the pull request's code, so it is safe for pull requests from forks.
+# Leaves one thank-you comment on each open pull request whose author has not starred the repository.
+# Since 2026-12-02 GitHub blocks pull_request_target in public repositories by default, so this runs
+# on a schedule over the open pull requests instead. It never checks out or runs pull request code.
 name: star reminder
 
 on:
-  pull_request_target:
-    types: [opened]
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       pr:
-        description: Pull request number
-        required: true
+        description: Pull request number (empty for every open pull request)
+        required: false
       dry_run:
-        description: Only log whether the author has starred
+        description: Only log whether each author has starred
         type: boolean
         default: false
 
@@ -27,13 +27,18 @@ jobs:
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+          PR_NUMBER: ${{ inputs.pr || '' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
         with:
           script: |
             const { owner, repo } = context.repo
-            const number = Number(process.env.PR_NUMBER)
-            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number })
+            const prs = process.env.PR_NUMBER
+              ? [(await github.rest.pulls.get({ owner, repo, pull_number: Number(process.env.PR_NUMBER) })).data]
+              : await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 })
+            for (const pr of prs) await remind(pr)
+
+            async function remind(pr) {
+            const number = pr.number
             const login = pr.user.login
             if (pr.user.type === 'Bot' || login.toLowerCase() === owner.toLowerCase()) return core.info(`skip: ${login}`)
 
@@ -63,3 +68,4 @@ jobs:
               owner, repo, issue_number: number,
               body: `${marker}\nThanks for the pull request, @${login}! I'll review it soon.\n\nIf bulkhead is useful to you, a ⭐ on the repository helps other Claude Code users find it.`,
             })
+            }
