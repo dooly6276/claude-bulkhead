@@ -115,6 +115,12 @@ const SHAPES = {
     proc(1, 0, 'python3', 'python3 /home/dev/.local/bin/openhands'),
     proc(1, 0, 'python3', 'python3 -m openhands_cli'),
   ],
+  vibe: [
+    proc(1, 0, 'vibe', '/home/dev/.local/bin/vibe'),
+    proc(1, 0, 'vibe.exe', '"C:\\Users\\dev\\.local\\bin\\vibe.exe"'),
+    proc(1, 0, 'python3.12', '/home/dev/.local/share/uv/tools/mistral-vibe/bin/python3.12 /home/dev/.local/bin/vibe'),
+    proc(1, 0, 'python3', 'python3 -m vibe'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -162,6 +168,8 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'python3', 'python3 /home/dev/app.py /home/dev/.local/bin/kimi'),
     proc(1, 0, 'vim', 'vim openhands.md'),
     proc(1, 0, 'python3', 'python3 -m openhands_tools'),
+    proc(1, 0, 'vibe-helper', 'vibe-helper --serve'),
+    proc(1, 0, 'python3', 'python3 -m vibe_tools'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -172,6 +180,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('qwen'), 'Qwen Code')
   assert.strictEqual(agentLabel('kimi'), 'Kimi Code')
   assert.strictEqual(agentLabel('openhands'), 'OpenHands')
+  assert.strictEqual(agentLabel('vibe'), 'Mistral Vibe')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -201,6 +210,8 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.kimi']), {}), ['kimi'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/kimi-code']), { KIMI_CODE_HOME: '/work/kimi-code' }), ['kimi'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/kimi-share']), { KIMI_SHARE_DIR: '/work/kimi-share' }), ['kimi'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.vibe']), {}), ['vibe'])
+  assert.deepStrictEqual(installedAgents(home, has(['/work/vibe-home']), { VIBE_HOME: '/work/vibe-home' }), ['vibe'])
 })
 
 test('a launcher and the program it starts are one session, at the outer process', () => {

@@ -12,6 +12,7 @@ const PYTHON = /^python(?:\d+(?:\.\d+)?)?(?:\.exe)?$/i
 const AIDER = /^aider(?:\.exe)?$/i
 const KIMI = /^kimi(?:-cli|-code)?(?:\.exe)?$/i
 const OPENHANDS = /^openhands(?:\.exe)?$/i
+const VIBE = /^vibe(?:\.exe)?$/i
 const COMMAND_WORD = /^\s*(?:"([^"]+)"|'([^']+)'|(\S+))/
 const nameIs = (p, re) => re.test(p.name || '') || re.test(basename(p.cmd))
 
@@ -131,6 +132,13 @@ const AGENTS = {
     // OpenHands CLI (`openhands`) is a Python/uv console script or `python -m openhands_cli`
     match: p => nameIs(p, OPENHANDS) || pythonScript(p, OPENHANDS, 'openhands_cli'),
     dirs: ['.openhands'],
+  },
+  vibe: {
+    label: 'Mistral Vibe',
+    // Python console script (`vibe`, `vibe.exe`) or `python -m vibe`
+    match: p => nameIs(p, VIBE) || pythonScript(p, VIBE, 'vibe'),
+    dirs: ['.vibe'],
+    homeEnv: 'VIBE_HOME',
   },
 }
 
