@@ -125,6 +125,12 @@ const AGENTS = {
     dirs: ['.kimi-code', '.kimi'],
     homeEnv: ['KIMI_CODE_HOME', 'KIMI_SHARE_DIR'],
   },
+  continue: {
+    label: 'Continue',
+    // @continuedev/cli publishes bin `cn` -> dist/cn.js
+    match: p => nameIs(p, /^cn(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@continuedev[\\/]cli[\\/]/.test(p.cmd) || script('cn').test(p.cmd))),
+    dirs: ['.continue'],
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).
