@@ -121,6 +121,12 @@ const SHAPES = {
     proc(1, 0, 'python3.12', '/home/dev/.local/share/uv/tools/mistral-vibe/bin/python3.12 /home/dev/.local/bin/vibe'),
     proc(1, 0, 'python3', 'python3 -m vibe'),
   ],
+  continue: [
+    proc(1, 0, 'cn', '/usr/local/bin/cn'),
+    proc(1, 0, 'cn.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\cn.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@continuedev/cli/dist/cn.js'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@continuedev\\cli\\dist\\cn.js"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -170,6 +176,8 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'python3', 'python3 -m openhands_tools'),
     proc(1, 0, 'vibe-helper', 'vibe-helper --serve'),
     proc(1, 0, 'python3', 'python3 -m vibe_tools'),
+    proc(1, 0, 'cn-helper', 'cn-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/cn-utils.js'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -181,6 +189,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('kimi'), 'Kimi Code')
   assert.strictEqual(agentLabel('openhands'), 'OpenHands')
   assert.strictEqual(agentLabel('vibe'), 'Mistral Vibe')
+  assert.strictEqual(agentLabel('continue'), 'Continue')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -212,6 +221,7 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/work/kimi-share']), { KIMI_SHARE_DIR: '/work/kimi-share' }), ['kimi'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.vibe']), {}), ['vibe'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/vibe-home']), { VIBE_HOME: '/work/vibe-home' }), ['vibe'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.continue']), {}), ['continue'])
 })
 
 test('a launcher and the program it starts are one session, at the outer process', () => {

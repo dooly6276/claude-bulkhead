@@ -86,6 +86,7 @@ Each row was checked against the agent's own documentation or source (links belo
 | Kilo Code | none (not set up by bulkhead) | none | nothing, sessions only | `kilo`, `kilo.exe`, or `node .../@kilocode/cli/bin/kilo` (the npm launcher, also installed as `kilocode`) |
 | OpenHands | none (not set up by bulkhead) | none | nothing, sessions only | `openhands`, `openhands.exe`, the Python console script, or `python -m openhands_cli` |
 | Mistral Vibe | none (not set up by bulkhead) | none | nothing, sessions only | `vibe`, `vibe.exe`, the Python console script, or `python -m vibe` |
+| Continue CLI | none (not set up by bulkhead) | none | nothing, sessions only | `cn`, `cn.exe`, or `node .../@continuedev/cli/dist/cn.js` |
 
 The opencode, Amp and Pi rows install a small plugin, because those agents extend through code, not through a command. The plugin pipes `{ command, cwd, session_id }` to `bulkhead hook --agent opencode|amp|pi` and turns exit code 2 into the agent's own rejection. Pi's extension runs the hook as a child process without blocking Pi while it waits.
 
@@ -116,6 +117,7 @@ Goose, Crush, Aider and Kilo Code sessions appear in status and can own servers 
 - Kilo Code: [CLI documentation](https://kilo.ai/docs/code-with-ai/platforms/cli) (global configuration under `~/.config/kilo/`, project configuration under `.kilo/`, and legacy `.kilocode/` support), [settings documentation](https://kilo.ai/docs/getting-started/settings) (`~/.config/kilo/kilo.jsonc` and project-level config locations), [session history and search](https://kilo.ai/docs/code-with-ai/agents/session-history) (confirms the global database location under `~/.local/share/kilo/`), and the [`@kilocode/cli` npm package](https://www.npmjs.com/package/@kilocode/cli) (`kilo` and `kilocode` bin aliases; `bin/kilo` is a node script that starts the native `kilo` or `kilo.exe` executable, or the copy postinstall caches as `bin/.kilo`). The folder names are in `packages/core/src/global.ts` (`app = "kilo"` under the XDG config and data folders).
 - OpenHands: [OpenHands CLI](https://github.com/OpenHands/OpenHands-CLI) (`openhands` CLI command and `~/.openhands/` configuration directory).
 - Mistral Vibe: [Mistral Vibe repository](https://github.com/mistralai/mistral-vibe) (`vibe` Python console script and `python -m vibe`), and [configuration docs](https://docs.mistral.ai/mistral-vibe/introduction/configuration) (`~/.vibe` and `$VIBE_HOME`).
+- Continue CLI: [`@continuedev/cli` npm package](https://www.npmjs.com/package/@continuedev/cli) (`bin: { "cn": "dist/cn.js" }`) and [Continue CLI documentation](https://docs.continue.dev/cli/overview) (shares `~/.continue/` configuration directory).
 
 The process patterns come from each package's published `bin` entry and the launcher source (`codex-cli/bin/codex.js`, Gemini's `relaunch.ts`) and install script, not from running the agents. If an agent's launcher changes and a session is not listed in `bulkhead status`, the guards for it still work; only the cross-session ownership for that agent is missing.
 
