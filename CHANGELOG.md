@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Bulkhead recognizes Rovo CLI and Rovo Dev CLI sessions in status and session ownership checks.
+
 ## 0.5.4 - 2026-12-14
 
 ### Added

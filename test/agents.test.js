@@ -127,6 +127,17 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@continuedev/cli/dist/cn.js'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@continuedev\\cli\\dist\\cn.js"'),
   ],
+  rovo: [
+    proc(1, 0, 'rovo', '/usr/local/bin/rovo'),
+    proc(1, 0, 'rovo', 'rovo --restore'),
+    proc(1, 0, 'atlassian_cli_r', 'rovo run --restore'),
+    proc(1, 0, 'atlassian_cli_r', 'rovodev run'),
+    proc(1, 0, 'atlassian_cli_ro', '/opt/rovo/current/atlassian_cli_rovodev run'),
+    proc(1, 0, 'rovo.exe', '"C:\\Program Files\\Rovo\\rovo.exe" run'),
+    proc(1, 0, 'atlassian_cli_rovodev.exe', '"C:\\Program Files\\Rovo\\atlassian_cli_rovodev.exe" "run" "--restore"'),
+    proc(1, 0, 'acli', '/usr/local/bin/acli rovodev run'),
+    proc(1, 0, 'acli.exe', 'acli.exe "rovodev" "run"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -178,6 +189,15 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'python3', 'python3 -m vibe_tools'),
     proc(1, 0, 'cn-helper', 'cn-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/cn-utils.js'),
+    proc(1, 0, 'rovo', 'rovo auth login'),
+    proc(1, 0, 'rovo', 'rovo --restore-config'),
+    proc(1, 0, 'atlassian_cli_r', 'atlassian_cli_rovodev doctor'),
+    proc(1, 0, 'acli', 'acli jira issue list'),
+    proc(1, 0, 'acli', 'acli rovodev auth login'),
+    proc(1, 0, 'bash', 'bash -c "rovo run"'),
+    proc(1, 0, 'rovo-helper', 'rovo-helper run'),
+    proc(1, 0, 'rovo', 'rovo runbook'),
+    proc(1, 0, 'rovo.exe', 'rovo.exe "runbook"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -190,6 +210,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('openhands'), 'OpenHands')
   assert.strictEqual(agentLabel('vibe'), 'Mistral Vibe')
   assert.strictEqual(agentLabel('continue'), 'Continue')
+  assert.strictEqual(agentLabel('rovo'), 'Rovo')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -222,6 +243,16 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.vibe']), {}), ['vibe'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/vibe-home']), { VIBE_HOME: '/work/vibe-home' }), ['vibe'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.continue']), {}), ['continue'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.rovo']), {}), ['rovo'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.rovodev']), {}), ['rovo'])
+})
+
+test('Rovo Dev and its ACLI launcher count as one session', () => {
+  const procs = [
+    proc(10, 1, 'acli', 'acli rovodev run'),
+    proc(11, 10, 'atlassian_cli_r', 'atlassian_cli_rovodev run'),
+  ]
+  assert.deepStrictEqual(sessionRoots(procs).map(r => [r.proc.pid, r.agent]), [[10, 'rovo']])
 })
 
 test('a launcher and the program it starts are one session, at the outer process', () => {

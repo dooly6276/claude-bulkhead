@@ -29,6 +29,16 @@ function basename(cmd) {
   return prog.split(/[\\/]/).pop()
 }
 
+// The launcher can change argv[0], and the bundled executable's process name can be truncated.
+function isRovo({ cmd = '' }) {
+  const bin = basename(cmd).toLowerCase().replace(/\.exe$/, '')
+  if (bin === 'acli') return /^\s+(?:rovodev|"rovodev")\s+(?:run|"run")(?:\s|$)/.test(cmd.replace(COMMAND_WORD, ''))
+  if (bin !== 'rovo' && bin !== 'rovodev' && bin !== 'atlassian_cli_rovodev') return false
+  const args = cmd.replace(COMMAND_WORD, '').trimStart()
+  // The Windows launcher wraps each argument in double quotes.
+  return !args || /^(?:run|"run"|--restore|"--restore")(?:\s|$)/.test(args)
+}
+
 // `node .../bin/<name>` or `node .../<name>.js`: a script launched through its runtime.
 const script = base => new RegExp(`[\\\\/]${base}(?:\\.[cm]?js)?(?=["']?(?:\\s|$))`, 'i')
 
@@ -145,6 +155,11 @@ const AGENTS = {
     // @continuedev/cli publishes bin `cn` -> dist/cn.js
     match: p => nameIs(p, /^cn(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@continuedev[\\/]cli[\\/]/.test(p.cmd) || script('cn').test(p.cmd))),
     dirs: ['.continue'],
+  },
+  rovo: {
+    label: 'Rovo',
+    match: isRovo,
+    dirs: ['.rovo', '.rovodev'],
   },
 }
 
