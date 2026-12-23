@@ -1,11 +1,13 @@
 # Using bulkhead and Kith together
 
+[Back to README](../README.md)
+
 [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) and [Kith](https://github.com/connorhriley/kith) (npm `kith-coord`) cover different parts of the same problem: several coding agents working on one machine.
 
 - **bulkhead** guards the machine. Its hooks stop one session from killing another session's processes, taking or killing a dev server port another session is using, sweeping up another session's edits with `git add -A`, or overloading shared RAM and disk.
 - **Kith** coordinates cooperating agents that opt in. It records exclusive file claims, gives each agent a scoped `kith commit`, reserves local ports among Kith clients, and checks merges before they land.
 
-Neither replaces the other, and both can be enabled at the same time. This page covers how their hooks combine, how port-guard and `kith port` fit together (including a port that Kith has reserved but nothing is listening on yet), and how checkout-guard and `kith commit` coexist.
+Neither replaces the other, and both can be enabled at the same time. This page covers how their hooks combine, how edit-guard relates to Kith's file claims, how port-guard and `kith port` fit together (including a port that Kith has reserved but nothing is listening on yet), and how checkout-guard and `kith commit` coexist.
 
 It describes bulkhead and Kith as they are on each project's `main` branch.
 
@@ -18,7 +20,10 @@ What each side registers in Claude Code for `PreToolUse`:
 | | Matcher | Hook | Blocks by |
 | --- | --- | --- | --- |
 | bulkhead | `Bash\|PowerShell` | `src/bash-guards.js`, which runs its guards in one process in a fixed order and stops at the first block | exit code 2, message on stderr |
+| bulkhead | `Edit\|Write\|MultiEdit\|NotebookEdit` | `src/edit-guard.js` | nothing by default, it only adds a note for the agent; exit code 2 when `editGuard.mode` is `block` |
 | Kith (plugin or `kith install`) | `Edit\|Write\|MultiEdit\|Bash` | `kith hook pre --client claude --auto` | exit code 2, message on stderr |
+
+bulkhead also has hooks on `Read|Grep` (secrets-guard) and `Agent|Task` (memory-guard's check before a new subagent starts). Kith's matcher covers neither.
 
 Inside bulkhead's single Bash hook the order is secrets-guard, wait-guard, disk-guard, kill-guard, basics, checkout-guard, memory-guard, port-guard. That order only decides which bulkhead message the agent sees when more than one bulkhead guard would block. It does not affect Kith, which runs as a separate hook.
 
@@ -27,6 +32,15 @@ Points to know:
 - **Rewrites.** bulkhead's memory-guard can rewrite a command when `memoryGuard.autoQueue` is on. Kith's hook does not rewrite commands. If you add another hook that rewrites Bash input, note that when two `PreToolUse` hooks both rewrite the same call, Claude Code does not merge the rewrites and does not guarantee which one the tool runs with.
 - **Failures.** Both tools fail open in some cases and closed in others. bulkhead skips a guard that throws and lets the command through on anything unexpected. Kith's plugin hook is registered with `"onFailure": "block"`, and Kith allows the call with a notice when it cannot read its coordination state. A failure in one tool does not change the other's decision.
 - **PowerShell.** bulkhead also matches `PowerShell`. Kith's Claude Code matcher does not include it.
+
+## Edits: edit-guard and Kith's file claims
+
+Both look at file edits, and both can stay enabled.
+
+- **Kith** claims a file for the agent on its first edit and refuses an edit to a file another agent has claimed (in its `warn` mode it only warns).
+- **[edit-guard](guards/edit-guard.md)** claims nothing. When another live session edited the same file in the last 30 minutes, it tells the agent and lets the edit go ahead. It sees Claude Code sessions whether or not they use Kith.
+
+With Kith active in every session, Kith's refusal comes first and edit-guard's note adds little. The note matters when one of the sessions does not use Kith, because Kith has no claim to check there.
 
 ## Ports: port-guard and `kith port`
 
@@ -49,7 +63,9 @@ So a reservation is a lease, not a permanent record, and it only binds agents th
 
 **port-guard cannot see this reservation today.** Between `kith port` returning a number and the agent starting its server, nothing listens on the port, so port-guard's TCP check finds nothing and allows the command. The reservation exists only as a row in Kith's SQLite database, and bulkhead does not read that database or any other Kith state. The same applies to `bulkhead port --near` and `bulkhead port --stable`: both choose ports by whether something can bind or is listening, so either can hand out a port that Kith has reserved but that is still free at the OS level.
 
-The gap runs one way only. A Kith client asking for a port skips ports that are already listening and ports reserved by other Kith clients, so it will not take a port that another session's server already holds.
+In the other direction Kith usually notices. A Kith client asking for a port skips ports reserved by other Kith clients and ports it cannot bind on `127.0.0.1`. That probe covers one address. On macOS a bind to `127.0.0.1` succeeds next to a server that listens on `::`, `0.0.0.0` or `::1`, so there Kith can return a port that another session's server already uses. `::` is what a Node server listens on when no host is given, so this is an ordinary case (checked on macOS with Node 24).
+
+bulkhead covers part of that case. `bulkhead port` tries all four addresses and skips the port. port-guard connects to `127.0.0.1` and `::1`, sees the server, and blocks a start command that names the port when another session owns it. It does not read the command behind `kith dev --`, so a server started that way is not checked.
 
 What can happen in the window:
 
@@ -63,9 +79,10 @@ If step 2 comes after A has started listening, port-guard blocks B as usual, pro
 
 Keep every agent, including the ones that do not use Kith's other features, on Kith's port allocation, and make the gap as short as possible:
 
-- **Prefer `kith dev`** (or `kith_run_dev_server`) over `kith port` followed by a separate start. Kith allocates the port and launches the server in one step, for example `kith dev --agent web-b --service web -- npm run dev -- --port '{port}'`. The window in which the port is reserved but not listening is then only the server's start-up time.
+- **Prefer `kith dev`** (or `kith_run_dev_server`) over `kith port` followed by a separate start. It needs macOS or Linux. Kith allocates the port and launches the server in one step, for example `kith dev --agent web-b --service web -- npm run dev -- --port '{port}'`. The window in which the port is reserved but not listening is then only the server's start-up time.
 - **When using `kith port`, start the server straight away**, as Kith's usage notes advise, and pass the port explicitly (`--port`, or `PORT=`). Use a framework flag that refuses to fall back to another port, such as Vite's `--strictPort`, so a lost race fails loudly instead of moving.
 - **Have sessions that do not otherwise use Kith get their port from `kith port` too**, rather than from `bulkhead port --near` or a framework default. `kith port` skips unexpired Kith reservations even when nothing is listening on them. It needs a Kith agent id (`--agent`, or `KITH_AGENT_ID`), and an agent id that already has an active session needs that session's token. `bulkhead port --stable` picks from 3000-3999, which overlaps both Kith ranges.
+- **On macOS, check a port from `kith port` before using it.** `bulkhead port --near 3100` prints 3100 when nothing listens on it, and a higher number when something does.
 - **Keep heartbeats going** in sessions that hold a reservation for longer than five minutes, or reserve again just before starting.
 
 This reduces the gap. It does not close it, because nothing stops an agent from starting a server on a default or hand-picked port.
@@ -91,7 +108,7 @@ Open questions for such a design:
 
 Both can stay enabled.
 
-**checkout-guard** blocks git commands that move or sweep up a working tree while another live session works in the same tree: `git checkout` and `git switch` to another branch, `git stash`, `git reset --hard`, `git clean -f`, `git merge`, `git rebase`, and `git add -A`, `git add .`, `git commit -a` and similar. It also blocks deleting a folder another live session works in. It decides from Claude Code's session files and, for some rules, from `git status`.
+**checkout-guard** blocks git commands that move or sweep up a working tree while another live session works in the same tree: `git checkout` and `git switch` to another branch, `git stash`, `git reset --hard`, `git clean -f`, `git merge`, `git rebase`, and `git add -A`, `git add .`, `git commit -a` and similar. It also blocks deleting a folder another live session works in. It decides from Claude Code's session files, from the process list for the other agents bulkhead knows, and, for some rules, from `git status`.
 
 **Kith's Bash hook** refuses git commands that rewrite a shared checkout, including `git commit`, `git reset`, `git checkout`, `git stash`, `git merge` and `git rebase`, when another active Kith agent works in the same checkout. It also refuses ref updates such as `git update-ref` while peers are active, unless it can prove the update is safe. Its message suggests `kith commit -m "<message>" <files>`.
 

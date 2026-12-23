@@ -322,7 +322,7 @@ Copilot CLI, Cursor e opencode também podem carregar o bulkhead como plugin (ve
 
 Pacotes gerais de segurança protegem uma sessão de comandos perigosos. Por exemplo, o [claude-forge](https://github.com/sangrokjung/claude-forge) inclui hooks que filtram segredos vazados na saída, bloqueiam scripts remotos passados por pipe e impedem SQL destrutivo, e o [dcg](https://github.com/Dicklesworthstone/destructive_command_guard) e o [cc-safety-net](https://github.com/kenryu42/claude-code-safety-net) cobrem de forma ampla comandos destrutivos de shell e git. Vale a pena usá-los.
 
-O bulkhead cobre um problema diferente: sessões na mesma máquina atrapalhando umas às outras por posse de processos, portas, RAM compartilhada e uma árvore git compartilhada. Só as regras do `basics` se sobrepõem a esses pacotes, e você pode desativá-las com `BULKHEAD_DISABLE=basics` se outro pacote já as cobrir. O bulkhead roda junto com outros hooks: o Claude Code executa todos os hooks que casam com uma chamada de ferramenta, e a chamada é bloqueada se qualquer um deles a bloquear.
+O bulkhead cobre um problema diferente: sessões na mesma máquina atrapalhando umas às outras por posse de processos, portas, RAM compartilhada e uma árvore git compartilhada. Só as regras do `basics` se sobrepõem a esses pacotes, e você pode desativá-las com `BULKHEAD_DISABLE=basics` se outro pacote já as cobrir. O bulkhead roda junto com outros hooks: o Claude Code executa todos os hooks que casam com uma chamada de ferramenta, e a chamada é bloqueada se qualquer um deles a bloquear. Como usá-lo junto com o Kith, que coordena a reserva de arquivos e portas entre agentes, está em [docs/using-with-kith.md](docs/using-with-kith.md) (em inglês).
 
 ## Configuração
 
