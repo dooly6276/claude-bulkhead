@@ -220,6 +220,14 @@ const AGENTS = {
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
   },
+  codebuff: {
+    label: 'Codebuff',
+    // codebuff@1.0.689 publishes bins `codebuff` and `cb` (index.js), which spawn ~/.config/manicode/codebuff(.exe).
+    // `cb` is short, so only match it from the codebuff package path or a bin folder.
+    match: p => nameIs(p, /^codebuff(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]codebuff[\\/]/.test(p.cmd) || /[\\/]bin[\\/]cb(?:\.[cm]?js)?(?=["']?(?:\s|$))/i.test(p.cmd))),
+    dirs: ['.config/manicode'],
+    homeEnv: 'FREEBUFF_CONFIG_DIR',
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).

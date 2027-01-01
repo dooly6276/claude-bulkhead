@@ -188,6 +188,13 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@letta-ai/letta-code/dist/letta.js'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@letta-ai\\letta-code\\dist\\letta.js"'),
   ],
+  codebuff: [
+    proc(1, 0, 'codebuff', '/home/dev/.config/manicode/codebuff'),
+    proc(1, 0, 'codebuff.exe', '"C:\\Users\\dev\\.config\\manicode\\codebuff.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/codebuff/index.js'),
+    proc(1, 0, 'node', 'node /opt/homebrew/bin/cb'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\codebuff\\index.js"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -286,6 +293,11 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),
+    proc(1, 0, 'cb', 'cb --copy'),
+    proc(1, 0, 'node', 'node /home/dev/scripts/cb.js'),
+    proc(1, 0, 'Codebuff', '/Applications/Codebuff.app/Contents/MacOS/Codebuff'),
+    proc(1, 0, 'codebuff-helper', 'codebuff-helper --serve'),
+    proc(1, 0, 'bash', 'bash -c "codebuff"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -306,6 +318,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('junie'), 'Junie CLI')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('letta'), 'Letta Code')
+  assert.strictEqual(agentLabel('codebuff'), 'Codebuff')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
