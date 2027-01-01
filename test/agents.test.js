@@ -193,6 +193,12 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/command-code/dist/index.mjs'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\command-code\\dist\\index.mjs"'),
   ],
+  nanocoder: [
+    proc(1, 0, 'nanocoder', '/home/dev/.local/bin/nanocoder'),
+    proc(1, 0, 'nanocoder.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\nanocoder.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@nanocollective/nanocoder/dist/cli.js'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@nanocollective\\nanocoder\\dist\\cli.js"'),
+  ],
   kiro: [
     proc(1, 0, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
@@ -203,12 +209,6 @@ const SHAPES = {
     proc(1, 0, 'letta.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\letta.exe"'),
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@letta-ai/letta-code/dist/letta.js'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@letta-ai\\letta-code\\dist\\letta.js"'),
-  ],
-  nanocoder: [
-    proc(1, 0, 'nanocoder', '/home/dev/.local/bin/nanocoder'),
-    proc(1, 0, 'nanocoder.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\nanocoder.exe"'),
-    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@nanocollective/nanocoder/dist/cli.js'),
-    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@nanocollective\\nanocoder\\dist\\cli.js"'),
   ],
 }
 
@@ -311,6 +311,11 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'node', 'node /home/dev/scripts/cmd.js'),
     proc(1, 0, 'command-code-helper', 'command-code-helper --serve'),
     proc(1, 0, 'bash', 'bash -c "cmdc login"'),
+    proc(1, 0, 'Nanocoder', '/Applications/Nanocoder.app/Contents/MacOS/Nanocoder'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@nanocollective/nanocoder/dist/daemon/entry.js'),
+    proc(1, 0, 'nanocoder-helper', 'nanocoder-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/nanocoder-utils.js'),
+    proc(1, 0, 'vim', 'vim nanocoder.md'),
     proc(1, 0, 'Kiro', '/Applications/Kiro.app/Contents/MacOS/Kiro'),
     proc(1, 0, 'kiro', '/usr/local/bin/kiro'),
     proc(1, 0, 'kiro-cli-helper', 'kiro-cli-helper --serve'),
@@ -321,10 +326,6 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),
-    proc(1, 0, 'Nanocoder', '/Applications/Nanocoder.app/Contents/MacOS/Nanocoder'),
-    proc(1, 0, 'nanocoder-helper', 'nanocoder-helper --serve'),
-    proc(1, 0, 'node', 'node /home/dev/app/nanocoder-utils.js'),
-    proc(1, 0, 'vim', 'vim nanocoder.md'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -345,9 +346,9 @@ test('labels', () => {
   assert.strictEqual(agentLabel('junie'), 'Junie CLI')
   assert.strictEqual(agentLabel('codebuff'), 'Codebuff')
   assert.strictEqual(agentLabel('commandcode'), 'Command Code')
+  assert.strictEqual(agentLabel('nanocoder'), 'Nanocoder')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('letta'), 'Letta Code')
-  assert.strictEqual(agentLabel('nanocoder'), 'Nanocoder')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')

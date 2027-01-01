@@ -221,6 +221,14 @@ const AGENTS = {
     match: p => nameIs(p, /^(?:command-?code|cmdc)(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]node_modules[\\/]command-code[\\/]/.test(p.cmd) || script('(?:command-?code|cmdc)').test(p.cmd))),
     dirs: ['.commandcode'],
   },
+  nanocoder: {
+    label: 'Nanocoder',
+    // @nanocollective/nanocoder@1.33.0 publishes bin `nanocoder` -> dist/cli.js. `nanocoder daemon start` leaves
+    // dist/daemon/entry.js running in the background for each project; that is not a session.
+    match: p => nameIs(p, /^nanocoder(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@nanocollective[\\/]nanocoder[\\/](?!dist[\\/]daemon[\\/])/.test(p.cmd) || script('nanocoder').test(p.cmd))),
+    dirs: ['.config/nanocoder', '.local/share/nanocoder', 'Library/Preferences/nanocoder', 'Library/Application Support/nanocoder'],
+    homeEnv: ['NANOCODER_CONFIG_DIR', 'NANOCODER_DATA_DIR'],
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -235,13 +243,6 @@ const AGENTS = {
     match: p => nameIs(p, /^letta(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
-  },
-  nanocoder: {
-    label: 'Nanocoder',
-    // @nanocollective/nanocoder@1.33.0 publishes bin `nanocoder` -> dist/cli.js.
-    match: p => nameIs(p, /^nanocoder(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@nanocollective[\\/]nanocoder[\\/]/.test(p.cmd) || script('nanocoder').test(p.cmd))),
-    dirs: ['.config/nanocoder', '.local/share/nanocoder', 'Library/Preferences/nanocoder', 'Library/Application Support/nanocoder'],
-    homeEnv: ['NANOCODER_CONFIG_DIR', 'NANOCODER_DATA_DIR'],
   },
 }
 

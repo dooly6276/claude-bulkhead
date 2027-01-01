@@ -6,6 +6,7 @@
 
 - Bulkhead recognizes Junie CLI (`junie`) sessions in status and session ownership checks. The JetBrains IDE and its Junie plugin are not counted.
 - Bulkhead recognizes Oh My Pi (`omp`) sessions from `@oh-my-pi/pi-coding-agent` in status and session ownership checks, leaving its `__omp_worker_*` background processes and the unrelated `oh-my-pi` package out.
+- Bulkhead recognizes Codebuff (`codebuff`, `cb`), Command Code (`command-code`, `cmdc`) and Nanocoder (`nanocoder`) sessions in status and session ownership checks. The Windows shell `cmd` is not counted, and neither is the background Nanocoder daemon.
 
 ## 0.5.6 - 2027-01-02
 
