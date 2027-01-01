@@ -213,6 +213,14 @@ const AGENTS = {
     dirs: ['.config/manicode'],
     homeEnv: 'FREEBUFF_CONFIG_DIR',
   },
+  commandcode: {
+    label: 'Command Code',
+    // command-code@1.100.4 publishes bins `command-code`, `commandcode`, `cmdc`, and `cmd` (dist/index.mjs).
+    // Bare `cmd` / `cmd.exe` is the Windows shell and is never matched. The CLI sets its process title to `command-code`,
+    // so on macOS and Linux it is found under that name whichever bin started it.
+    match: p => nameIs(p, /^(?:command-?code|cmdc)(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]node_modules[\\/]command-code[\\/]/.test(p.cmd) || script('(?:command-?code|cmdc)').test(p.cmd))),
+    dirs: ['.commandcode'],
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -227,13 +235,6 @@ const AGENTS = {
     match: p => nameIs(p, /^letta(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
-  },
-  commandcode: {
-    label: 'Command Code',
-    // command-code@1.100.4 publishes bins `command-code`, `commandcode`, `cmdc`, and `cmd` (dist/index.mjs).
-    // Bare `cmd` / `cmd.exe` is the Windows shell and is never matched.
-    match: p => nameIs(p, /^(?:command-?code|cmdc)(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]command-code[\\/]/.test(p.cmd) || script('command-?code|cmdc').test(p.cmd))),
-    dirs: ['.commandcode'],
   },
 }
 

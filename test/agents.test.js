@@ -185,6 +185,14 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /opt/homebrew/bin/codebuff'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\codebuff\\index.js"'),
   ],
+  commandcode: [
+    proc(1, 0, 'command-code', '/usr/local/bin/command-code'),
+    proc(1, 0, 'commandcode', '/usr/local/bin/commandcode'),
+    proc(1, 0, 'cmdc', '/usr/local/bin/cmdc'),
+    proc(1, 0, 'cmdc.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\cmdc.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/command-code/dist/index.mjs'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\command-code\\dist\\index.mjs"'),
+  ],
   kiro: [
     proc(1, 0, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
@@ -195,14 +203,6 @@ const SHAPES = {
     proc(1, 0, 'letta.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\letta.exe"'),
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@letta-ai/letta-code/dist/letta.js'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@letta-ai\\letta-code\\dist\\letta.js"'),
-  ],
-  commandcode: [
-    proc(1, 0, 'command-code', '/usr/local/bin/command-code'),
-    proc(1, 0, 'commandcode', '/usr/local/bin/commandcode'),
-    proc(1, 0, 'cmdc', '/usr/local/bin/cmdc'),
-    proc(1, 0, 'cmdc.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\cmdc.exe"'),
-    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/command-code/dist/index.mjs'),
-    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\command-code\\dist\\index.mjs"'),
   ],
 }
 
@@ -298,6 +298,13 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'Codebuff', '/Applications/Codebuff.app/Contents/MacOS/Codebuff'),
     proc(1, 0, 'codebuff-helper', 'codebuff-helper --serve'),
     proc(1, 0, 'bash', 'bash -c "codebuff"'),
+    proc(1, 0, 'cmd', 'cmd /c echo hi'),
+    proc(1, 0, 'node', 'node /home/dev/src/command-code/server.js'),
+    proc(1, 0, 'node', 'node /home/dev/app/my-cmdc'),
+    proc(1, 0, 'cmd.exe', 'C:\\Windows\\System32\\cmd.exe /c dir'),
+    proc(1, 0, 'node', 'node /home/dev/scripts/cmd.js'),
+    proc(1, 0, 'command-code-helper', 'command-code-helper --serve'),
+    proc(1, 0, 'bash', 'bash -c "cmdc login"'),
     proc(1, 0, 'Kiro', '/Applications/Kiro.app/Contents/MacOS/Kiro'),
     proc(1, 0, 'kiro', '/usr/local/bin/kiro'),
     proc(1, 0, 'kiro-cli-helper', 'kiro-cli-helper --serve'),
@@ -308,11 +315,6 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),
-    proc(1, 0, 'cmd', 'cmd /c echo hi'),
-    proc(1, 0, 'cmd.exe', 'C:\\Windows\\System32\\cmd.exe /c dir'),
-    proc(1, 0, 'node', 'node /home/dev/scripts/cmd.js'),
-    proc(1, 0, 'command-code-helper', 'command-code-helper --serve'),
-    proc(1, 0, 'bash', 'bash -c "cmdc login"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -332,9 +334,9 @@ test('labels', () => {
   assert.strictEqual(agentLabel('omp'), 'Oh My Pi')
   assert.strictEqual(agentLabel('junie'), 'Junie CLI')
   assert.strictEqual(agentLabel('codebuff'), 'Codebuff')
+  assert.strictEqual(agentLabel('commandcode'), 'Command Code')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('letta'), 'Letta Code')
-  assert.strictEqual(agentLabel('commandcode'), 'Command Code')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
