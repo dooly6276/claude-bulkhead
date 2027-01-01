@@ -197,6 +197,14 @@ const AGENTS = {
     match: p => !OMP_WORKER.test(p.cmd || '') && (nameIs(p, /^omp(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@oh-my-pi[\\/]pi-coding-agent[\\/]/.test(p.cmd) || /[\\/]bin[\\/]omp(?=["']?(?:\s|$))/.test(p.cmd)))),
     dirs: ['.omp'],
   },
+  junie: {
+    label: 'Junie CLI',
+    // @jetbrains/junie publishes bin `junie` (bin/index.js); the JetBrains IDE and its
+    // Junie plugin run inside the IDE process, so they are not matched here.
+    match: p => nameIs(p, /^junie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@jetbrains[\\/]junie[\\/]bin[\\/]index\.js/.test(p.cmd) || /[\\/]bin[\\/]junie(?=["']?(?:\s|$))/.test(p.cmd))),
+    dirs: ['.junie'],
+    homeEnv: 'JUNIE_HOME',
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -204,14 +212,6 @@ const AGENTS = {
     match: p => nameIs(p, /^kiro-cli(?:-chat)?(?:\.exe)?$/i),
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
-  },
-  junie: {
-    label: 'Junie CLI',
-    // @jetbrains/junie publishes bin `junie` (bin/index.js); the JetBrains IDE and its
-    // Junie plugin run inside the IDE process, so they are not matched here.
-    match: p => nameIs(p, /^junie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && /@jetbrains[\\/]junie[\\/]bin[\\/]index\.js/.test(p.cmd)),
-    dirs: ['.junie'],
-    homeEnv: 'JUNIE_HOME',
   },
   letta: {
     label: 'Letta Code',

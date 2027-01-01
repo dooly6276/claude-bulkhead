@@ -4,6 +4,7 @@
 
 ### Added
 
+- Bulkhead recognizes Junie CLI (`junie`) sessions in status and session ownership checks. The JetBrains IDE and its Junie plugin are not counted.
 - Bulkhead recognizes Oh My Pi (`omp`) sessions from `@oh-my-pi/pi-coding-agent` in status and session ownership checks, leaving its `__omp_worker_*` background processes and the unrelated `oh-my-pi` package out.
 
 ## 0.5.6 - 2027-01-02
@@ -12,7 +13,6 @@
 
 - Bulkhead recognizes Kiro CLI sessions (`kiro-cli`, `kiro-cli-chat`) in status and session ownership checks.
 - Bulkhead recognizes CodeBuddy Code (`codebuddy`, `cbc`), Qoder CLI (`qodercli`, `qoder`), Auggie CLI (`auggie`) and Letta Code (`letta`) sessions in status and session ownership checks. The CodeBuddy and Qoder editors are not counted.
-- Bulkhead recognizes Junie CLI (`junie`) sessions in status and session ownership checks. The JetBrains IDE and its Junie plugin are not counted.
 
 ## 0.5.5 - 2026-12-23
 
