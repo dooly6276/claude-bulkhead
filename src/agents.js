@@ -205,6 +205,14 @@ const AGENTS = {
     dirs: ['.junie'],
     homeEnv: 'JUNIE_HOME',
   },
+  codebuff: {
+    label: 'Codebuff',
+    // codebuff@1.0.689 publishes bins `codebuff` and `cb` (index.js), which spawn ~/.config/manicode/codebuff(.exe).
+    // `cb` is short, so only match it from a bin folder. A project folder called codebuff is not the agent.
+    match: p => nameIs(p, /^codebuff(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]node_modules[\\/]codebuff[\\/]/.test(p.cmd) || /[\\/]bin[\\/](?:cb|codebuff)(?=["']?(?:\s|$))/.test(p.cmd))),
+    dirs: ['.config/manicode'],
+    homeEnv: 'FREEBUFF_CONFIG_DIR',
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -219,14 +227,6 @@ const AGENTS = {
     match: p => nameIs(p, /^letta(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
-  },
-  codebuff: {
-    label: 'Codebuff',
-    // codebuff@1.0.689 publishes bins `codebuff` and `cb` (index.js), which spawn ~/.config/manicode/codebuff(.exe).
-    // `cb` is short, so only match it from the codebuff package path or a bin folder.
-    match: p => nameIs(p, /^codebuff(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]codebuff[\\/]/.test(p.cmd) || /[\\/]bin[\\/]cb(?:\.[cm]?js)?(?=["']?(?:\s|$))/i.test(p.cmd))),
-    dirs: ['.config/manicode'],
-    homeEnv: 'FREEBUFF_CONFIG_DIR',
   },
 }
 
