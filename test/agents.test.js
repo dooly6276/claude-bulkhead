@@ -172,6 +172,15 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@letta-ai/letta-code/dist/letta.js'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@letta-ai\\letta-code\\dist\\letta.js"'),
   ],
+  omp: [
+    proc(1, 0, 'omp', '/home/dev/.local/bin/omp'),
+    proc(1, 0, 'omp.exe', '"C:\\Users\\dev\\.local\\bin\\omp.exe"'),
+    proc(1, 0, 'bun', 'omp'),
+    proc(1, 0, 'bun', 'bun /opt/homebrew/bin/omp'),
+    proc(1, 0, 'bun', 'bun /usr/local/lib/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js'),
+    proc(1, 0, 'bun.exe', '"C:\\Users\\dev\\.bun\\bin\\bun.exe" "C:\\Users\\dev\\.bun\\install\\global\\node_modules\\@oh-my-pi\\pi-coding-agent\\dist\\cli.js"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -258,6 +267,14 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),
+    proc(1, 0, 'omp', '/home/dev/.local/bin/omp __omp_worker_daemon'),
+    proc(1, 0, 'bun', 'bun /usr/local/lib/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_auto_update'),
+    proc(1, 0, 'oh-my-pi', '/usr/local/bin/oh-my-pi'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/oh-my-pi/bin/oh-my-pi.js'),
+    proc(1, 0, 'OMP', '/usr/local/bin/OMP'),
+    proc(1, 0, 'omp-helper', 'omp-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/scripts/omp.js'),
+    proc(1, 0, 'bash', 'bash -c "omp"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -276,6 +293,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('auggie'), 'Auggie CLI')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('letta'), 'Letta Code')
+  assert.strictEqual(agentLabel('omp'), 'Oh My Pi')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -314,6 +332,7 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/work/cb-home']), { CODEBUDDY_CONFIG_DIR: '/work/cb-home' }), ['codebuddy'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.kiro']), {}), ['kiro'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/kiro-home']), { KIRO_HOME: '/work/kiro-home' }), ['kiro'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.omp']), {}), ['omp'])
 })
 
 test('kiro-cli and its kiro-cli-chat child count as one session', () => {
