@@ -228,6 +228,13 @@ const AGENTS = {
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
   },
+  commandcode: {
+    label: 'Command Code',
+    // command-code@1.100.4 publishes bins `command-code`, `commandcode`, `cmdc`, and `cmd` (dist/index.mjs).
+    // Bare `cmd` / `cmd.exe` is the Windows shell and is never matched.
+    match: p => nameIs(p, /^(?:command-?code|cmdc)(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/[\\/]command-code[\\/]/.test(p.cmd) || script('command-?code|cmdc').test(p.cmd))),
+    dirs: ['.commandcode'],
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).
