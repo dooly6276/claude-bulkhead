@@ -205,6 +205,14 @@ const AGENTS = {
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
   },
+  junie: {
+    label: 'Junie CLI',
+    // @jetbrains/junie publishes bin `junie` (bin/index.js); the JetBrains IDE and its
+    // Junie plugin run inside the IDE process, so they are not matched here.
+    match: p => nameIs(p, /^junie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && /@jetbrains[\\/]junie[\\/]bin[\\/]index\.js/.test(p.cmd)),
+    dirs: ['.junie'],
+    homeEnv: 'JUNIE_HOME',
+  },
   letta: {
     label: 'Letta Code',
     // @letta-ai/letta-code publishes bin `letta` -> dist/letta.js. Case matters: a desktop app would be `Letta`.
