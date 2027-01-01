@@ -236,6 +236,13 @@ const AGENTS = {
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
   },
+  nanocoder: {
+    label: 'Nanocoder',
+    // @nanocollective/nanocoder@1.33.0 publishes bin `nanocoder` -> dist/cli.js.
+    match: p => nameIs(p, /^nanocoder(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@nanocollective[\\/]nanocoder[\\/]/.test(p.cmd) || script('nanocoder').test(p.cmd))),
+    dirs: ['.config/nanocoder', '.local/share/nanocoder', 'Library/Preferences/nanocoder', 'Library/Application Support/nanocoder'],
+    homeEnv: ['NANOCODER_CONFIG_DIR', 'NANOCODER_DATA_DIR'],
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).

@@ -204,6 +204,12 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@letta-ai/letta-code/dist/letta.js'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@letta-ai\\letta-code\\dist\\letta.js"'),
   ],
+  nanocoder: [
+    proc(1, 0, 'nanocoder', '/home/dev/.local/bin/nanocoder'),
+    proc(1, 0, 'nanocoder.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\nanocoder.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@nanocollective/nanocoder/dist/cli.js'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@nanocollective\\nanocoder\\dist\\cli.js"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -315,6 +321,10 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),
+    proc(1, 0, 'Nanocoder', '/Applications/Nanocoder.app/Contents/MacOS/Nanocoder'),
+    proc(1, 0, 'nanocoder-helper', 'nanocoder-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/nanocoder-utils.js'),
+    proc(1, 0, 'vim', 'vim nanocoder.md'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -337,6 +347,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('commandcode'), 'Command Code')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('letta'), 'Letta Code')
+  assert.strictEqual(agentLabel('nanocoder'), 'Nanocoder')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
