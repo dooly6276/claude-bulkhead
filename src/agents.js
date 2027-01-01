@@ -189,6 +189,14 @@ const AGENTS = {
     match: p => nameIs(p, /^auggie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@augmentcode[\\/]auggie[\\/]/.test(p.cmd) || script('auggie(?:-v2)?').test(p.cmd))),
     dirs: ['.augment'],
   },
+  omp: {
+    label: 'Oh My Pi',
+    // @oh-my-pi/pi-coding-agent publishes bin `omp` -> dist/cli.js and sets process.title (and
+    // Linux comm) to `omp`. Exclude its `__omp_worker_*` subprocesses/daemon and leave the
+    // unrelated `oh-my-pi` npm package alone. PI_CONFIG_DIR is relative to home, not a full path.
+    match: p => !OMP_WORKER.test(p.cmd || '') && (nameIs(p, /^omp(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@oh-my-pi[\\/]pi-coding-agent[\\/]/.test(p.cmd) || /[\\/]bin[\\/]omp(?=["']?(?:\s|$))/.test(p.cmd)))),
+    dirs: ['.omp'],
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -203,14 +211,6 @@ const AGENTS = {
     match: p => nameIs(p, /^letta(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
-  },
-  omp: {
-    label: 'Oh My Pi',
-    // @oh-my-pi/pi-coding-agent publishes bin `omp` -> dist/cli.js and sets process.title (and
-    // Linux comm) to `omp`. Exclude its `__omp_worker_*` subprocesses/daemon and leave the
-    // unrelated `oh-my-pi` npm package alone. PI_CONFIG_DIR is relative to home, not a full path.
-    match: p => !OMP_WORKER.test(p.cmd || '') && (nameIs(p, /^omp(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@oh-my-pi[\\/]pi-coding-agent[\\/]/.test(p.cmd) || /[\\/]bin[\\/]omp(?=["']?(?:\s|$))/.test(p.cmd)))),
-    dirs: ['.omp'],
   },
 }
 
