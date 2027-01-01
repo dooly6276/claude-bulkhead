@@ -15,6 +15,8 @@ const OPENHANDS = /^openhands(?:\.exe)?$/i
 const VIBE = /^vibe(?:\.exe)?$/i
 // The COIN-OR solver is also called `cbc`; PuLP and Pyomo always hand it a model file.
 const CBC_MODEL = /\.(?:mps|lp)(?:\.gz|\.bz2)?["']?(?:\s|$)/i
+// Oh My Pi re-enters its CLI binary with __omp_worker_* for background workers and its per-user daemon.
+const OMP_WORKER = /(?:^|\s)["']?__omp_worker_\w+["']?(?:\s|$)/
 const COMMAND_WORD = /^\s*(?:"([^"]+)"|'([^']+)'|(\S+))/
 const nameIs = (p, re) => re.test(p.name || '') || re.test(basename(p.cmd))
 
@@ -201,6 +203,14 @@ const AGENTS = {
     match: p => nameIs(p, /^letta(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
+  },
+  omp: {
+    label: 'Oh My Pi',
+    // @oh-my-pi/pi-coding-agent publishes bin `omp` -> dist/cli.js and sets process.title (and
+    // Linux comm) to `omp`. Exclude its `__omp_worker_*` subprocesses/daemon and leave the
+    // unrelated `oh-my-pi` npm package alone. PI_CONFIG_DIR is relative to home, not a full path.
+    match: p => !OMP_WORKER.test(p.cmd || '') && (nameIs(p, /^omp(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@oh-my-pi[\\/]pi-coding-agent[\\/]/.test(p.cmd) || /[\\/]bin[\\/]omp(?=["']?(?:\s|$))/.test(p.cmd)))),
+    dirs: ['.omp'],
   },
 }
 
