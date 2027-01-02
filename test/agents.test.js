@@ -386,6 +386,8 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.codebuddy']), {}), ['codebuddy'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/cb-home']), { CODEBUDDY_CONFIG_DIR: '/work/cb-home' }), ['codebuddy'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.omp']), {}), ['omp'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.omp-work']), { PI_CONFIG_DIR: '.omp-work' }), ['omp'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.omp-work']), {}), [])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.kiro']), {}), ['kiro'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/kiro-home']), { KIRO_HOME: '/work/kiro-home' }), ['kiro'])
 })

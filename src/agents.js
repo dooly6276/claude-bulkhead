@@ -193,9 +193,10 @@ const AGENTS = {
     label: 'Oh My Pi',
     // @oh-my-pi/pi-coding-agent publishes bin `omp` -> dist/cli.js and sets process.title (and
     // Linux comm) to `omp`. Exclude its `__omp_worker_*` subprocesses/daemon and leave the
-    // unrelated `oh-my-pi` npm package alone. PI_CONFIG_DIR is relative to home, not a full path.
+    // unrelated `oh-my-pi` npm package alone. PI_CONFIG_DIR names the config folder inside home.
     match: p => !OMP_WORKER.test(p.cmd || '') && (nameIs(p, /^omp(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@oh-my-pi[\\/]pi-coding-agent[\\/]/.test(p.cmd) || /[\\/]bin[\\/]omp(?=["']?(?:\s|$))/.test(p.cmd)))),
     dirs: ['.omp'],
+    homeDirEnv: 'PI_CONFIG_DIR',
   },
   junie: {
     label: 'Junie CLI',
@@ -268,6 +269,8 @@ function installedAgents(home = os.homedir(), exists = fs.existsSync, env = proc
     // CODEX_HOME, COPILOT_HOME, KIMI_CODE_HOME etc. move the whole config folder somewhere else
     const envs = Array.isArray(a.homeEnv) ? a.homeEnv : a.homeEnv ? [a.homeEnv] : []
     if (envs.some(k => env[k] && exists(env[k]))) return true
+    // PI_CONFIG_DIR is a folder name under home, not a path of its own
+    if (a.homeDirEnv && env[a.homeDirEnv] && exists(path.join(home, env[a.homeDirEnv]))) return true
     return a.dirs.some(d => exists(path.join(home, d)) || (xdg && d.startsWith('.config/') && exists(path.join(xdg, d.slice(8)))))
   })
 }
